@@ -19,9 +19,10 @@ __pycache__/
 *.sqlite3
 *.db
 
-# Media uploads (user profile photos)
+# Media and collected static files
 media/
 !media/.gitkeep
+staticfiles/
 
 # IDE and Editor files
 .vscode/

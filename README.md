@@ -6,6 +6,24 @@ Built with **Full Stack Django** (Django backend and Django templates) and backe
 
 Developed by **Miles Angela Pinatil (G2)** for **CSIT327 – Information Management 2**.
 
+- **Live Deployment (Render)**: https://mallway-pinatil.onrender.com
+- **GitHub Repository**: https://github.com/milescitrine17/MallWay-Pinatil-Miles_Angela-G2
+
+---
+
+## 🚀 Project Development 4 — Production Deployment & Final SDD
+
+MallWay is deployed live over HTTPS on **Render** (`main` branch) and connected to a hosted **Supabase PostgreSQL** database:
+
+- **Production WSGI & Static Files**: Served via `gunicorn mallway.wsgi:application` with **WhiteNoise** (`CompressedStaticFilesStorage`) and `collectstatic`.
+- **Production Security**: `DEBUG=False`, `SECRET_KEY` and `DB_*` credentials stored as Render environment variables, `RENDER_EXTERNAL_HOSTNAME` auto-configured in `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`, `SECURE_PROXY_SSL_HEADER`, and custom `403` / `404` / `500` error pages.
+- **Deployment Steps Followed**:
+  1. Configured `mallway/settings.py`, `mallway/urls.py`, `requirements.txt` (`gunicorn`, `whitenoise`), `build.sh`, `render.yaml`, and `seed_demo_data` management command on `deploy/production-settings` → merged into `develop` (PR #8) and `main` (PR #9).
+  2. Connected the public GitHub repository to **Render** via **Blueprint (`render.yaml`)** on the `main` branch.
+  3. Set `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DEBUG=False`, and `SECRET_KEY` in Render environment variables.
+  4. Render executed `./build.sh` (`pip install -r requirements.txt`, `collectstatic --no-input`, `migrate`, `seed_demo_data`) and started the service with `gunicorn mallway.wsgi:application`.
+  5. Verified live HTTPS access, login, core directory CRUD, and custom `404` page at https://mallway-pinatil.onrender.com.
+
 ---
 
 ## 🏬 Project Development 2 — Core Feature: Mall Directory Management (Vertical Slice)
@@ -93,6 +111,14 @@ feature/customer-directory ─────────────────�
    - *Contents*: Added 12 `MallDirectoryHardeningTests` covering validation, RBAC, ownership, CSRF enforcement, and error pages.
 7. **PR #7**: `develop` &rarr; `main`
    - *Contents*: Project Development 3 increment release with hardened Mall Directory core feature, 41 passing automated tests, and PD3 Hardening Report.
+8. **PR #8**: `deploy/production-settings` &rarr; `develop`
+   - *Contents*: Production settings (`WhiteNoise`, `gunicorn`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`), `build.sh`, `render.yaml`, and `seed_demo_data` command.
+9. **PR #9**: `develop` &rarr; `main`
+   - *Contents*: Production deployment configuration merged to `main` for Render Blueprint deployment.
+10. **PR #10**: `deploy/final-sdd-and-readme` &rarr; `develop`
+   - *Contents*: Final SDD (`docs/MallWay-Pinatil-Miles_Angela-G2-SDD.pdf`) and README update with live Deployment Link and deployment steps.
+11. **PR #11**: `develop` &rarr; `main`
+   - *Contents*: Project Development 4 final release.
 
 ---
 
@@ -181,8 +207,10 @@ Open [http://127.0.0.1:8001/](http://127.0.0.1:8001/) in your browser.
 
 ---
 
-## 📄 Implementation & Hardening Reports
-The official Project Development reports are committed under `docs/`:
+## 📄 Implementation & Hardening Reports & Final SDD
+The official Project Development documents are committed under `docs/`:
+- `docs/MallWay-Pinatil-Miles_Angela-G2-SDD.pdf` (Final Software Design Document — PD4)
+- `docs/MallWay-Pinatil-Miles_Angela-G2-SDD.docx`
 - `docs/MallWay-Pinatil-Miles_Angela-G2-PD3.pdf` (Project Development 3 Hardening Report)
 - `docs/MallWay-Pinatil-Miles_Angela-G2-PD3.docx`
 - `docs/MallWay-Pinatil-Miles_Angela-G2-PD2.pdf` (Project Development 2 Completion Report)
